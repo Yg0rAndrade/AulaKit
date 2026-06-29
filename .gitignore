@@ -1,0 +1,7 @@
+# Skills / ferramentas locais do agente (nao fazem parte da extensao)
+.agents/
+skills-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db

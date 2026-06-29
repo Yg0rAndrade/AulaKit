@@ -1,0 +1,66 @@
+/*
+ * Privacidade WhatsApp Web
+ * Aplica desfoque (blur) nos elementos sensíveis enquanto a classe
+ * `wa-privacy-on` estiver no <html>. O nível do blur vem da variável
+ * CSS --wa-blur (definida pelo content.js a partir das configurações).
+ */
+
+:root {
+  --wa-blur: 9px;
+}
+
+/* Transição suave ao ligar/desligar e ao revelar com o mouse */
+html.wa-privacy-on [data-testid="cell-frame-container"],
+html.wa-privacy-on #main .message-in,
+html.wa-privacy-on #main .message-out,
+html.wa-privacy-on #main [data-testid="msg-container"],
+html.wa-privacy-on #main header img,
+html.wa-privacy-on #main header span[dir="auto"],
+html.wa-privacy-on #main header span[title] {
+  transition: filter 0.12s ease;
+}
+
+/* ---------- Lista de conversas (principal, arquivadas e busca) ----------
+   Borramos a celula INTEIRA de uma vez (um unico bloco), em vez de cada
+   pedaco. Assim a data/hora tambem fica oculta e nao aparecem varios
+   halos sobrepostos. Funciona em qualquer lista: #pane-side,
+   [data-testid="archived-chatlist"], resultados de busca, etc. */
+html.wa-privacy-on [data-testid="cell-frame-container"] {
+  filter: blur(var(--wa-blur));
+}
+
+/* ===================================================================
+   Os blocos abaixo (conversa ABERTA) so borram quando a opcao extra
+   "Borrar tambem a conversa aberta" estiver ligada -> classe
+   wa-blur-open-chat. Por padrao a conversa selecionada fica VISIVEL.
+   =================================================================== */
+
+/* ---------- Cabeçalho da conversa aberta (nome + foto + status) ---------- */
+html.wa-privacy-on.wa-blur-open-chat #main header img,
+html.wa-privacy-on.wa-blur-open-chat #main header span[dir="auto"],
+html.wa-privacy-on.wa-blur-open-chat #main header span[title] {
+  filter: blur(var(--wa-blur));
+}
+
+/* ---------- Mensagens da conversa aberta ---------- */
+html.wa-privacy-on.wa-blur-open-chat #main .message-in,
+html.wa-privacy-on.wa-blur-open-chat #main .message-out,
+html.wa-privacy-on.wa-blur-open-chat #main [data-testid="msg-container"],
+html.wa-privacy-on.wa-blur-open-chat #main [data-id] .copyable-text,
+html.wa-privacy-on.wa-blur-open-chat #main [data-id] span.selectable-text {
+  filter: blur(var(--wa-blur));
+}
+
+/* ---------- Painel de informações do contato / drawer ---------- */
+html.wa-privacy-on.wa-blur-open-chat [data-testid="drawer-right"] span[dir="auto"],
+html.wa-privacy-on.wa-blur-open-chat [data-testid="drawer-right"] img {
+  filter: blur(var(--wa-blur));
+}
+
+/* ---------- Revelar ao passar o mouse (opcional) ---------- */
+html.wa-privacy-on.wa-hover-reveal [data-testid="cell-frame-container"]:hover,
+html.wa-privacy-on.wa-hover-reveal #main .message-in:hover,
+html.wa-privacy-on.wa-hover-reveal #main .message-out:hover,
+html.wa-privacy-on.wa-hover-reveal #main [data-testid="msg-container"]:hover {
+  filter: none;
+}

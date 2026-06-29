@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacidade WhatsApp</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 290px;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #111b21;
+      color: #e9edef;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .header .dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #00a884;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .header h1 { font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .header p { font-size: 11px; color: #8696a0; }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid #222e35;
+    }
+    .row .label { font-size: 13px; }
+    .row .sub { font-size: 11px; color: #8696a0; margin-top: 2px; }
+
+    /* Switch */
+    .switch { position: relative; width: 44px; height: 24px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: #3b4a54; border-radius: 24px; transition: .2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 18px; width: 18px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s;
+    }
+    input:checked + .slider { background: #00a884; }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .range-row { padding: 12px 0; border-top: 1px solid #222e35; }
+    .range-row .label { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .range-row .label span:last-child { color: #00a884; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: #00a884; }
+
+    .hint {
+      margin-top: 14px; font-size: 11px; color: #8696a0; line-height: 1.5;
+      background: #202c33; border-radius: 8px; padding: 10px;
+    }
+    kbd {
+      background: #2a3942; border: 1px solid #3b4a54; border-radius: 4px;
+      padding: 1px 5px; font-size: 11px; color: #e9edef;
+    }
+    body.off .range-row, body.off #hoverRow, body.off #openChatRow { opacity: .45; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="dot">🛡️</div>
+    <div>
+      <h1>Privacidade WhatsApp</h1>
+      <p>Borra conversas para gravacao</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <div class="label">Modo privacidade</div>
+      <div class="sub" id="statusText">Ativado</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="range-row">
+    <div class="label"><span>Intensidade do desfoque</span><span id="blurValue">9px</span></div>
+    <input type="range" id="blurAmount" min="2" max="20" step="1" value="9" />
+  </div>
+
+  <div class="row" id="openChatRow">
+    <div>
+      <div class="label">Borrar tambem a conversa aberta</div>
+      <div class="sub">Inclui mensagens e cabecalho da conversa atual</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="blurOpenChat" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="row" id="hoverRow">
+    <div>
+      <div class="label">Revelar ao passar o mouse</div>
+      <div class="sub">Mostra so o item sob o cursor</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="hoverReveal" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="hint">
+    Atalho: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> liga/desliga sem abrir o popup.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
